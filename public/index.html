@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2b0b13"><title>InterviewLoop · Practice studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-loop" viewBox="0 0 32 32"><path d="M5 18v-5a7 7 0 0 1 12-5l9 9a7 7 0 0 1-12 5l-5-5m18-3v5a7 7 0 0 1-12 5l-9-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="i-studio" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="3"/><path d="M7 22h10M8 12h2l2-4 2 7 2-4h2"/></symbol>
+ <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5m5 5V5m5 11V8"/></symbol>
+ <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 3l2 3 3-.5 1.5 2.6-1.5 2.6 1.5 2.6L17 16l-3-.5-2 3-2-3-3 .5-1.5-2.7L7 10.7 5.5 8.1 7 5.5l3 .5Z"/><circle cx="12" cy="11" r="3"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 11-11 4 4L8 20H4Zm9-9 4 4"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11v1a6 6 0 0 0 12 0v-1m-6 7v3m-4 0h8"/></symbol>
+ <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm12-1a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1Z"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6Z M14 3v6h5M9 13h7m-7 4h7"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</svg>
+<div class="shell">
+ <aside class="sidebar">
+  <a class="brand" href="#" data-view="studio"><span class="brandmark"><svg><use href="#i-loop"/></svg></span><span>Interview<span class="brandlight">Loop</span></span></a>
+  <div class="nav-label">Workspace</div>
+  <nav aria-label="Workspace">
+   <button class="nav active" data-view="studio"><svg><use href="#i-studio"/></svg>Practice studio</button>
+   <button class="nav" data-view="profile"><svg><use href="#i-brief"/></svg>Job profile</button>
+   <button class="nav" data-view="review"><svg><use href="#i-chart"/></svg>Session review</button>
+  </nav>
+  <div class="side-bottom"><div class="side-rule"></div><div class="side-caption">Practice environment</div>
+   <button class="engine-button" id="settingsBtn"><span class="engine-icon"><svg><use href="#i-cpu"/></svg></span><span><strong>Local workspace</strong><small id="sideStatus">Checking engine</small></span><svg class="chev"><use href="#i-chevron"/></svg></button>
+  </div>
+ </aside>
+ <div class="content">
+  <header class="topbar"><div class="breadcrumb"><span>Workspace</span><svg><use href="#i-chevron"/></svg><strong id="crumb">Practice studio</strong></div><button class="status" id="statusBtn"><span class="status-dot"></span><span id="statusText">Checking engine</span></button></header>
+  <main>
+   <section id="studioView" class="view">
+    <div class="page-heading"><div><div class="eyebrow"><span class="eyeline"></span>Interview workspace</div><h1>Practice studio</h1><p>Practice your answers. Refine your delivery. Try again.</p></div><button class="btn outline" id="editJob"><svg><use href="#i-edit"/></svg>Edit job profile</button></div>
+    <div class="dashboard">
+     <div class="primary-column">
+      <section class="room">
+       <div class="room-top"><div class="room-label"><span class="live-dot"></span>Practice room</div><span class="room-index" id="roomIndex">QUESTION 01</span></div>
+       <div class="room-body">
+        <div class="portrait-wrap"><div class="portrait-halo"></div><div class="orbit-line orbit-one"></div><div class="orbit-line orbit-two"></div><img src="/avatar.svg" alt="Illustrated interviewer preview" class="portrait"><div id="liveAvatar" class="live-avatar" hidden></div></div>
+        <audio id="agentAudio" autoplay playsinline hidden></audio>
+        <div class="question-wrap"><div class="question-meta"><span class="meta-dot"></span><span id="questionMeta">RAG · Foundation</span></div><h2 id="questionText">What is retrieval-augmented generation, and why might you use it?</h2>
+         <div class="room-actions"><button class="btn primary" id="startBtn"><svg><use href="#i-play"/></svg><span>Start practice</span></button><button class="icon-btn" id="readBtn" title="Read question aloud" aria-label="Read question aloud"><svg><use href="#i-volume"/></svg></button><button class="btn primary" id="soundBtn" hidden>Enable interviewer sound</button><button class="btn primary" id="finishAnswerBtn" disabled hidden>Finish answer</button></div>
+        </div>
+       </div>
+       <div class="room-foot"><div><span class="avatar-status"></span><strong id="avatarName">Maya</strong><span class="room-foot-sub" id="avatarCaption"> / Interviewer preview</span></div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </section>
+      <section class="card answer-card">
+       <div class="card-heading"><div class="section-icon"><svg><use href="#i-mic"/></svg></div><div><h2>Your response</h2><p>Type an answer or use a connected voice session.</p></div></div>
+       <label class="sr-only" for="answer">Your interview answer</label><textarea id="answer" maxlength="12000" placeholder="Explain your approach here. Start with your main point, then walk through the details…"></textarea>
+       <div class="answer-footer"><span id="wordCount">0 words</span><div class="button-row"><button class="btn outline" id="voiceBtn"><svg><use href="#i-mic"/></svg>Voice session</button><button class="btn dark" id="submitBtn">Get feedback<svg><use href="#i-arrow"/></svg></button></div></div>
+       <div id="voiceNotice" class="inline-note" hidden></div>
+      </section>
+      <section class="card feedback-card" id="feedbackCard" hidden aria-live="polite">
+       <div class="card-heading"><div class="section-icon mint"><svg><use href="#i-spark"/></svg></div><div><h2>Coaching feedback</h2><p id="feedbackSource">Text-based coaching</p></div></div>
+       <div id="feedbackContent"></div><div class="button-row feedback-actions"><button class="btn outline" id="followupBtn">Ask follow-up</button><button class="btn outline" id="retryBtn"><svg><use href="#i-retry"/></svg>Retry answer</button><button class="btn dark" id="nextBtn">Next question<svg><use href="#i-arrow"/></svg></button></div>
+      </section>
+     </div>
+     <aside class="insight-column">
+      <section class="card profile-card">
+       <div class="section-top"><span class="section-kicker">Job profile</span><button class="mini-btn" id="profileEdit" aria-label="Edit job profile"><svg><use href="#i-edit"/></svg></button></div>
+       <div class="role-line"><span class="role-icon"><svg><use href="#i-brief"/></svg></span><div><h2 id="roleTitle">AI Engineer</h2><p>Practice role</p></div></div>
+       <div class="divider"></div><div class="sub-label">Detected skills</div><div class="chips" id="skillChips"></div>
+      </section>
+      <section class="card path-card">
+       <div class="section-top"><span class="section-kicker">Interview agenda</span><span class="path-pill" id="pathPill">Ready</span></div>
+       <div class="progress-head"><strong id="progressText">0 / 9</strong><span>questions practiced</span></div>
+       <div class="progress-track"><span id="progressBar"></span></div>
+       <div class="levels" id="levels">
+        <div class="level current"><span class="level-dot"></span><div><strong>Introduction</strong><small>Background and interests</small></div></div>
+        <div class="level"><span class="level-dot"></span><div><strong>Project discussion</strong><small>Contributions and challenges</small></div></div>
+        <div class="level"><span class="level-dot"></span><div><strong>Technical discussion</strong><small>Concepts and scenarios</small></div></div>
+       </div>
+      </section>
+      <section class="focus-card"><div class="focus-icon"><svg><use href="#i-target"/></svg></div><div><strong>Coaching focus</strong><p>Clear structure, relevant concepts, and a chance to retry.</p></div></section>
+     </aside>
+    </div>
+   </section>
+   <section id="profileView" class="view" hidden><div class="page-heading"><div><div class="eyebrow"><span class="eyeline"></span>Workspace</div><h1>Job profile</h1><p>Choose the role and skills to practice.</p></div><button class="btn outline" id="profileViewEdit"><svg><use href="#i-edit"/></svg>Edit profile</button></div><div class="card detail-card"><h2 id="detailTitle"></h2><p class="sub-label">Job description</p><p id="detailDescription" class="description"></p><div class="divider"></div><p class="sub-label">Practice skills</p><div class="chips" id="detailSkills"></div><button class="btn dark" id="backStudio">Open practice studio<svg><use href="#i-arrow"/></svg></button></div></section>
+   <section id="reviewView" class="view" hidden><div class="page-heading"><div><div class="eyebrow"><span class="eyeline"></span>Workspace</div><h1>Session review</h1><p>Review your attempts and compare retries.</p></div><button class="btn outline" id="exportBtn"><svg><use href="#i-download"/></svg>Export review</button></div><div id="reviewContent"></div></section>
+  </main>
+ </div>
+</div>
+<dialog id="jobDialog"><form id="jobForm"><div class="dialog-head"><div><div class="eyebrow">Job profile</div><h2>Edit job description</h2></div><button type="button" class="mini-btn close" data-close="jobDialog" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+ <label for="jobTitle">Role title</label><input id="jobTitle" maxlength="100" required>
+ <label for="jobDescription">Job description</label><textarea id="jobDescription" maxlength="12000" rows="8" required></textarea>
+ <label class="file-label" for="jobFile"><svg><use href="#i-file"/></svg>Load a .txt or .md file</label><input id="jobFile" type="file" accept=".txt,.md,text/plain" hidden>
+ <p class="form-note">Saving starts a new practice path. Existing session attempts will be cleared.</p><p class="error-text" id="jobError"></p>
+ <div class="dialog-actions"><button type="button" class="btn outline" data-close="jobDialog">Cancel</button><button class="btn dark" type="submit">Build practice path<svg><use href="#i-arrow"/></svg></button></div>
+</form></dialog>
+<dialog id="settingsDialog"><div class="dialog-head"><div><div class="eyebrow">Environment</div><h2>Practice settings</h2></div><button class="mini-btn close" data-close="settingsDialog" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+ <div class="setting-row"><div><strong>Local language model</strong><p id="modelStatus">Checking Ollama…</p></div><input id="modelToggle" type="checkbox" aria-label="Use local language model"></div>
+ <div class="setting-row"><div><strong>Voqalize voice</strong><p id="voiceStatus">Checking configuration…</p></div></div>
+ <p class="form-note">Practice responses stay in this local app unless you start a Voqalize voice session. Voice sessions use Voqalize credits.</p><div class="dialog-actions"><button class="btn dark" data-close="settingsDialog">Done</button></div>
+</dialog>
+<dialog id="voiceDialog"><div class="dialog-head"><div><div class="eyebrow">Voice practice</div><h2>Start a voice session</h2></div><button class="mini-btn close" data-close="voiceDialog" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+ <p id="voiceConsentText">Voqalize will process your microphone audio and transcript for this session. Voice usage consumes credits. Recording is disabled in the session request.</p>
+ <div class="dialog-actions"><button class="btn outline" data-close="voiceDialog">Cancel</button><button class="btn dark" id="connectVoice">Connect voice</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="/app.js"></script><script src="/voice-bundle.js" defer></script>
+</body></html>

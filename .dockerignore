@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!server.mjs
+!core.mjs
+!job-profile.mjs
+!coaching-guides.mjs
+!voice-config.mjs
+!voice_brain.py
+!container-start.py
+!public/
+!public/**
