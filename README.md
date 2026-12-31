@@ -1,41 +1,137 @@
-# InterviewLoop
+<div align="center">
 
-**Live Deployment:** [https://interviewloop-production-d3c32418.up.railway.app/](https://interviewloop-production-d3c32418.up.railway.app/) *(hosted on Railway)*
+# 🎙️ InterviewLoop
 
-**InterviewLoop** turns any job description into a role-specific practice interview — complete with a live **Voqalize** voice & talking-avatar interviewer (**Emily**), structured transcript coaching, checklists, example answers, and optional **NVIDIA NIM / OpenAI-compatible cloud AI** or local **Ollama** feedback.
+**Turn any job description into a live, role-specific AI mock interview.**
 
-Built with a tactile **Director's Desk** interface: deep matte crimson-burgundy and oxblood pebbled leather surfaces, an Espresso-Black Bridle Practice Room, antique-brass binder clips, embossed saddle-stitching, curled handwritten sticky notes for detected skills, and an animated brass audio waveform.
+<p>
+  <a href="https://interviewloop-production-d3c32418.up.railway.app/">
+    <img src="https://img.shields.io/badge/Live_Deployment-Railway-5B1A26?style=for-the-badge&logo=railway&logoColor=F6EFE2" alt="Live Deployment" />
+  </a>
+  <a href="#-quick-start-2-minutes">
+    <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 20+" />
+  </a>
+  <a href="#-voice-setup-voqalize--emily">
+    <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12+" />
+  </a>
+  <a href="#-docker-deployment">
+    <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Ready" />
+  </a>
+  <a href="#-ai-coaching-modes">
+    <img src="https://img.shields.io/badge/NVIDIA_NIM-Nemotron_3.5-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="NVIDIA Nemotron 3.5" />
+  </a>
+  <img src="https://img.shields.io/badge/Tests-21%2F21_Passing-6BC49C?style=for-the-badge" alt="21/21 Tests Passing" />
+</p>
+
+<p>
+  <a href="https://interviewloop-production-d3c32418.up.railway.app/"><strong>🚀 Try Live App</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#-features">Features</a>
+  &nbsp;•&nbsp;
+  <a href="#-directors-desk-ui">Design</a>
+  &nbsp;•&nbsp;
+  <a href="#-architecture">Architecture</a>
+  &nbsp;•&nbsp;
+  <a href="#-quick-start-2-minutes">Quick Start</a>
+  &nbsp;•&nbsp;
+  <a href="#-voice-setup-voqalize--emily">Voice Setup</a>
+  &nbsp;•&nbsp;
+  <a href="DEPLOYMENT.md">Deploy Guide</a>
+</p>
+
+<br />
+
+<img src="docs/preview.png" alt="InterviewLoop — Director's Desk Practice Studio" width="100%" />
+
+<br />
+
+<sub>Built with a live <b>Voqalize</b> voice &amp; talking-avatar interviewer (<b>Emily</b>), real-time transcript coaching, optional <b>NVIDIA Nemotron 3.5 Lightning</b> cloud AI, and local <b>Ollama</b> support.</sub>
+
+</div>
 
 ---
 
-## Features
+## ✨ Features
 
-- **Role-specific interview plans** — Paste any job title and description to automatically extract skills and responsibilities into a structured interview agenda (`Introduction` → `Project discussion` → `Technical discussion`, progressing from Foundation to Applied to Advanced).
-- **Live voice & avatar interview (Voqalize)** — Practice spoken answers over WebRTC/Pipecat with **Emily**, a real-time Voqalize voice and video avatar agent. Natural pauses are respected until you click **Finish answer** (or say *"finish answer"* / *"I'm done"*).
-- **Zero-cost text practice mode** — Works completely offline without Voqalize credentials or API keys using deterministic local skill extraction, transcript concept checks, filler-word counts, checklists, and example answers.
-- **Optional local AI coaching (Ollama)** — Connect `qwen3:4b-instruct` locally for an extra actionable coaching tip, verbatim evidence quote, and custom follow-up question.
-- **Session review & export** — Compare initial answers against retries side by side and export attempts as JSON (`interviewloop-review.json`).
-- **Director's Desk UI** — Full-grain matte crimson-burgundy, oxblood suede, and Espresso-Black Bridle leather textures, antique-brass binder clips, handwritten masking-taped sticky notes (`Kalam`), refined editorial serif typography (`Cormorant Garamond`), and clean UI typography (`Plus Jakarta Sans`).
-- **Security-first server** — Voqalize secret keys stay strictly on the server. Enforces HTTPS `PUBLIC_ORIGIN`, `Host`/`Origin` validation, rate limiting, and explicit static file allowlisting.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🎯 Role-Specific Interview Plans</h3>
+      Paste any job title and description to auto-extract skills &amp; responsibilities across <b>39 skill areas</b> — generating a structured agenda (<i>Introduction → Project → Technical</i>, progressing from Foundation to Applied to Advanced).
+    </td>
+    <td width="50%" valign="top">
+      <h3>🗣️ Live Voice &amp; Avatar (Emily)</h3>
+      Real-time spoken interviews powered by <b>Voqalize</b> &amp; <b>Pipecat WebRTC</b>. Take natural pauses — the floor stays with you until you click <b>Finish answer</b> or say <i>"finish answer"</i>.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📝 Zero-Key Text Practice</h3>
+      Works instantly out of the box with <b>no API keys</b>. Deterministic transcript checks highlight expected concepts, count filler words, show step-by-step checklists, and provide example answers.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🤖 Dual AI Coaching Engine</h3>
+      Automatically uses <b>NVIDIA NIM (<code>nemotron-3.5-lightning-30b-a3b</code>)</b> in cloud deployments or local <b>Ollama (<code>qwen3:4b-instruct</code>)</b> for custom coaching tips, exact transcript quotes &amp; follow-ups.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔁 Retry Comparison &amp; Export</h3>
+      Practice any question again, compare initial vs. retry transcripts side by side, and export your complete session review as JSON.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🔒 Security-First Backend</h3>
+      Secret keys stay strictly server-side. Includes HTTPS <code>PUBLIC_ORIGIN</code> enforcement, <code>Host</code>/<code>Origin</code> validation, rate limiting, and an explicit static-file allowlist.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Architecture
+## 🎨 Director's Desk UI
+
+Crafted as a warm, tactile studio workspace rather than a generic SaaS dashboard — pairing photorealistic leather textures, antique-brass hardware, curled handwritten sticky notes (`Kalam`), editorial serifs (`Cormorant Garamond`), and clean UI typography (`Plus Jakarta Sans`).
+
+<p>
+  <img src="https://img.shields.io/badge/Crimson_Burgundy-2D0C14?style=flat-square&labelColor=2D0C14&color=3D121C" alt="Crimson Burgundy" />
+  <img src="https://img.shields.io/badge/Oxblood_Suede-1A060B?style=flat-square&labelColor=1A060B&color=280910" alt="Oxblood Suede" />
+  <img src="https://img.shields.io/badge/Espresso--Black_Bridle-161211?style=flat-square&labelColor=161211&color=241E1C" alt="Espresso-Black Bridle" />
+  <img src="https://img.shields.io/badge/Warm_Ivory-F6EFE2?style=flat-square&labelColor=F6EFE2&color=E6D7C3" alt="Warm Ivory" />
+  <img src="https://img.shields.io/badge/Antique_Brass-D2AB72?style=flat-square&labelColor=D2AB72&color=8C6638" alt="Antique Brass" />
+</p>
+
+- 🧷 **Curled sticky notes** with masking tape, cotton paper grain & hover un-tilt for detected skills
+- 📎 **Photorealistic antique-brass binder clips** gripping the *Interview agenda* card
+- 🧵 **Embossed 3D saddle-stitching** across the sidebar and stitched leather writing blotter
+- 🎚️ **Animated antique-brass waveform** that breathes while idle and pulses when Emily speaks
+
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
-    Browser["Browser UI (public/)<br/>Director's Desk + Pipecat/WebRTC"] -->|HTTP JSON| Node["Node.js Server (server.mjs)<br/>Profiles · Plans · Coaching · Rate Limits"]
-    Browser <-->|Live Audio & Avatar| Voqalize["Voqalize Cloud<br/>(Emily Voice & Avatar)"]
-    Voqalize <-->|Outbound Cortex SDK| Brain["Python Voice Brain (voice_brain.py)"]
+    Browser["🖥️ Browser UI<br/>Director's Desk · WebRTC · Pipecat"]
+    Node["⚙️ Node.js Server<br/>server.mjs · Plans · Rules · Limits"]
+    Voqalize["🎙️ Voqalize Cloud<br/>Emily Voice & Avatar"]
+    Brain["🧠 Python Voice Brain<br/>voice_brain.py · Cortex SDK"]
+    CloudAI["⚡ NVIDIA NIM<br/>Nemotron 3.5 Lightning"]
+    Ollama["💻 Local Ollama<br/>qwen3:4b-instruct"]
+
+    Browser -->|REST JSON| Node
+    Browser <-->|Live Audio & Video| Voqalize
+    Voqalize <-->|Outbound SDK| Brain
     Brain -->|Loopback API| Node
-    Node -.->|Optional| Ollama["Local Ollama<br/>(qwen3:4b-instruct)"]
+    Node -.->|Cloud LLM| CloudAI
+    Node -.->|Local LLM| Ollama
 ```
 
 ---
 
-## Quick Start (Text Mode — ~2 minutes, no API keys)
+## ⚡ Quick Start (2 minutes)
 
-Requires **Node.js 20+**. The browser voice bundle (`public/voice-bundle.js`) is already prebuilt.
+> **Text practice mode needs zero API keys, zero Python, and zero `.env` setup.**  
+> Requires **Node.js 20+**. The browser voice bundle (`public/voice-bundle.js`) is already prebuilt.
 
 ```bash
 git clone https://github.com/kumarshivesh465-hue/InterviewLoop.git
@@ -44,19 +140,22 @@ npm install
 npm start
 ```
 
-Open **http://127.0.0.1:8787** in your browser.
-
-No `.env`, Python setup, or API keys are required for text practice. Enter a role and job description, save the profile, and start practicing immediately.
+Open **`http://127.0.0.1:8787`** — paste any job description and start practicing immediately!
 
 ---
 
-## Full Voice Setup (Voqalize / Emily)
+## 🎙️ Voice Setup (Voqalize / Emily)
 
-Requires **Node.js 20+**, **Python 3.12+**, and a **Voqalize** account/agent.
+<details>
+<summary><b>Click to expand full voice &amp; avatar setup instructions</b></summary>
 
-### 1. Install dependencies
+<br />
 
-**Windows (PowerShell):**
+Requires **Node.js 20+**, **Python 3.12+**, and a **Voqalize** agent.
+
+**1. Install dependencies**
+
+*Windows (PowerShell):*
 ```powershell
 npm install
 Copy-Item .env.example .env
@@ -64,7 +163,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install voqalize-agent-sdk==0.18.0
 ```
 
-**macOS / Linux:**
+*macOS / Linux:*
 ```bash
 npm install
 cp .env.example .env
@@ -72,9 +171,7 @@ python3.12 -m venv .venv
 ./.venv/bin/python -m pip install voqalize-agent-sdk==0.18.0
 ```
 
-### 2. Configure `.env`
-
-Fill in your Voqalize credentials in `.env` (keep this file private — it is gitignored):
+**2. Add Voqalize credentials to `.env`** *(gitignored — never commit)*
 
 ```env
 VOQALIZE_AGENT_ID=your_agent_id
@@ -84,45 +181,72 @@ VOQALIZE_AVATAR=emily
 VOQALIZE_VOICE=aurivox-1/emily
 ```
 
-### 3. Run both services
+**3. Start both processes**
 
-- **Windows:** Double-click or run `start-interviewloop.cmd` and `start-voice-brain.cmd` in separate terminals.
-- **macOS / Linux:**
-  ```bash
-  # Terminal 1
-  npm start
+*Windows:* run `start-interviewloop.cmd` and `start-voice-brain.cmd` in separate terminals.
 
-  # Terminal 2
-  ./.venv/bin/python -u voice_brain.py
-  ```
+*macOS / Linux:*
+```bash
+# Terminal 1
+npm start
 
-Open **http://127.0.0.1:8787**, click **Start voice interview** (or **Voice session**), confirm microphone consent, speak your answer, and click **Finish answer** (or say *"finish answer"*) when ready to proceed.
+# Terminal 2
+./.venv/bin/python -u voice_brain.py
+```
 
-> **Note:** Voice sessions consume Voqalize credits. Recording is disabled in the session request. Do not connect two voice brains to the same Voqalize agent simultaneously.
+Open **`http://127.0.0.1:8787`**, click **Start voice interview**, grant mic access, and click **Finish answer** (or say *"finish answer"*) when done speaking.
+
+> ⚠️ Avoid connecting two voice brains to the same Voqalize agent at once. Voice sessions consume Voqalize credits; recording is disabled in the session request.
+
+</details>
 
 ---
 
-## Optional Local AI Coaching (Ollama)
+## 🧠 AI Coaching Modes
 
-To enable extra LLM-generated feedback tips and follow-up questions locally:
+InterviewLoop chooses the best available coaching engine automatically:
 
-1. Install [Ollama](https://ollama.com/) and pull the model:
-   ```bash
-   ollama pull qwen3:4b-instruct
+| Mode | When It Activates | Model / Engine | Setup Required |
+| :--- | :--- | :--- | :--- |
+| **Rule-Based (Default)** | Always active | `job-profile.mjs` + `core.mjs` + `coaching-guides.mjs` | ✅ None |
+| **Cloud AI (Recommended)** | `NVIDIA_API_KEY` or `LLM_API_KEY` set | `nvidia/nemotron-3.5-lightning-30b-a3b` *(or any OpenAI-compat model)* | Add key to `.env` / Railway |
+| **Local AI (Ollama)** | No cloud key & Ollama running | `qwen3:4b-instruct` (`http://127.0.0.1:11434`) | `ollama pull qwen3:4b-instruct` |
+
+<details>
+<summary><b>Click to expand NVIDIA NIM &amp; Ollama configuration</b></summary>
+
+<br />
+
+**NVIDIA NIM (Cloud — default for live deployments):**
+1. Get an API key from [build.nvidia.com](https://build.nvidia.com).
+2. Add to `.env` (or your host's environment variables):
+   ```env
+   NVIDIA_API_KEY=your_nvidia_key
+   LLM_BASE_URL=https://integrate.api.nvidia.com/v1
+   LLM_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
    ```
-2. Ensure Ollama is running (`http://127.0.0.1:11434` by default).
-3. In InterviewLoop, click **Practice mode** (top right) or **Local workspace** (bottom left) and toggle **Local language model** on.
+   *(Switch providers anytime — Groq, OpenRouter, or Gemini OpenAI-compat endpoints all work via `LLM_BASE_URL` and `LLM_MODEL`.)*
 
-Without Ollama, InterviewLoop runs entirely on fast, deterministic local rules (`job-profile.mjs`, `core.mjs`, `coaching-guides.mjs`) with zero external model calls.
+**Ollama (Local):**
+```bash
+ollama pull qwen3:4b-instruct
+```
+Then toggle **Local language model** inside **Practice mode** (top-right) or **Local workspace** (bottom-left).
+
+</details>
 
 ---
 
-## Run with Docker
+## 🐳 Docker Deployment
 
-The [Dockerfile](Dockerfile) runs **both** the Node.js server and the Python Voqalize brain together inside one container via `container-start.py`.
+The included [`Dockerfile`](Dockerfile) runs **both** the Node.js server and the Python Voqalize brain in one container via `container-start.py`.
 
-### Local Docker preview
+<details>
+<summary><b>Click to expand local Docker &amp; production HTTPS instructions</b></summary>
 
+<br />
+
+**Local Docker preview (`http://127.0.0.1:8790`):**
 ```powershell
 docker build -t interviewloop:local .
 docker run -d --name interviewloop-local `
@@ -136,84 +260,100 @@ docker run -d --name interviewloop-local `
   interviewloop:local
 ```
 
-Open **http://127.0.0.1:8790**.
+**Public HTTPS hosting:**
+- **PaaS (Railway, etc.):** Deploy the repo directly with its `Dockerfile`, set `PUBLIC_ORIGIN` to the exact `https://` URL, `TRUST_PROXY=1`, plus your `VOQALIZE_*` and optional `NVIDIA_API_KEY` variables.
+- **VPS + Caddy (auto-HTTPS):** See [`DEPLOYMENT.md`](DEPLOYMENT.md) for `compose.yaml`, `Caddyfile`, and `.env.deploy.example`.
 
-### Public HTTPS Deployment
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for the full Docker Compose + Caddy HTTPS deployment guide (`compose.yaml`, `Caddyfile`, `.env.deploy.example`), domain/TLS requirements, rate limiting, and verification steps.
+</details>
 
 ---
 
-## Environment Variables
+## ⚙️ Reference
+
+<details>
+<summary><b>Environment variables</b></summary>
+
+<br />
 
 | Variable | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `PORT` | No | `8787` | HTTP server port |
 | `BIND_HOST` | No | `127.0.0.1` | Bind address (`0.0.0.0` in Docker) |
-| `PUBLIC_ORIGIN` | Public only | *(unset)* | Exact public HTTPS origin (no trailing slash), required for public hosting |
-| `TRUST_PROXY` | Behind proxy | *(unset)* | Set to `1` behind Caddy/reverse proxy for accurate IP rate limiting |
-| `LOCAL_DOCKER_PREVIEW` | Local Docker | *(unset)* | Set to `1` only for loopback-published local Docker previews |
-| `JOB_PROFILE_FILE` | No | `./job-profiles.json` | Path for persisted job profiles (up to 50 recent entries) |
+| `PUBLIC_ORIGIN` | Public | *(unset)* | Exact HTTPS origin (no trailing slash) |
+| `TRUST_PROXY` | Proxy | *(unset)* | Set `1` behind Caddy / reverse proxy |
+| `LOCAL_DOCKER_PREVIEW` | Local Docker | *(unset)* | Set `1` only for loopback-published Docker previews |
+| `JOB_PROFILE_FILE` | No | `./job-profiles.json` | Persisted job profiles (max 50) |
 | `VOQALIZE_AGENT_ID` | Voice | *(empty)* | Voqalize agent ID |
-| `VOQALIZE_SECRET_KEY` | Voice | *(empty)* | Voqalize secret key (kept server-side only) |
-| `VOQALIZE_CORTEX_URL` | Voice | *(empty)* | Voqalize Cortex endpoint URL |
-| `VOQALIZE_AVATAR` | No | `emily` | Voqalize avatar character name |
-| `VOQALIZE_VOICE` | No | `aurivox-1/emily` | Voqalize voice identifier |
-| `VOICE_HOURLY_PER_IP` | Public only | `3` | Voice session starts allowed per IP per hour |
-| `VOICE_DAILY_LIMIT` | Public only | `20` | Global voice session starts allowed per 24 hours |
-| `OLLAMA_URL` | No | `http://127.0.0.1:11434` | Local Ollama server URL |
-| `OLLAMA_MODEL` | No | `qwen3:4b-instruct` | Local Ollama model name |
-| `NVIDIA_API_KEY` *(or `LLM_API_KEY`)* | No | *(empty)* | Optional cloud OpenAI-compatible API key (auto-enables cloud AI coaching in deployed environments) |
+| `VOQALIZE_SECRET_KEY` | Voice | *(empty)* | Voqalize secret key (server-side only) |
+| `VOQALIZE_CORTEX_URL` | Voice | *(empty)* | Voqalize Cortex URL |
+| `VOQALIZE_AVATAR` | No | `emily` | Avatar character name |
+| `VOQALIZE_VOICE` | No | `aurivox-1/emily` | Voice identifier |
+| `VOICE_HOURLY_PER_IP` | Public | `3` | Voice starts per IP per hour |
+| `VOICE_DAILY_LIMIT` | Public | `20` | Global voice starts per 24 hours |
+| `NVIDIA_API_KEY` / `LLM_API_KEY` | Cloud AI | *(empty)* | OpenAI-compatible API key |
 | `LLM_BASE_URL` | No | `https://integrate.api.nvidia.com/v1` | OpenAI-compatible API base URL |
-| `LLM_MODEL` | No | `nvidia/nemotron-3.5-lightning-30b-a3b` | Cloud model ID for coaching tips & follow-ups |
+| `LLM_MODEL` | No | `nvidia/nemotron-3.5-lightning-30b-a3b` | Cloud model ID |
+| `OLLAMA_URL` | No | `http://127.0.0.1:11434` | Local Ollama endpoint |
+| `OLLAMA_MODEL` | No | `qwen3:4b-instruct` | Local Ollama model name |
 
----
+</details>
 
-## Testing & Development
+<details>
+<summary><b>Project structure</b></summary>
 
-Run the automated test suite:
+<br />
 
-```bash
-npm test
-```
-
-Rebuild the browser voice bundle after editing `voice-client.js`, `voice-params.mjs`, or `voice-failure.mjs`:
-
-```bash
-npm run build:voice
-```
-
----
-
-## Project Structure
-
-| File / Folder | Purpose |
+| Path | Purpose |
 | :--- | :--- |
-| `server.mjs` | Node.js HTTP server, API routes, origin/rate-limit checks, static allowlist |
-| `job-profile.mjs` | Rule-based skill catalog (39 skill areas) & responsibility phrase extraction |
-| `core.mjs` | Interview plan builder, curated question bank, answer & concept assessment |
-| `coaching-guides.mjs` | Step-by-step checklists and illustrative example answers |
-| `voice_brain.py` | Voqalize Cortex Python brain managing spoken turns and explicit answer finish |
-| `voice-client.js` | Browser Pipecat + Voqalize WebRTC/avatar client (bundled to `public/voice-bundle.js`) |
-| `container-start.py` | Container entrypoint launching Node API and Python voice brain together |
-| `public/` | Director's Desk frontend (`index.html`, `styles.css`, `app.js`, leather/brass textures) |
-| `test/` | Node.js (`node:test`) and Python unit/deployment tests |
-| `Dockerfile`, `compose.yaml`, `Caddyfile` | Containerized deployment with automatic HTTPS via Caddy |
-| `DEPLOYMENT.md` | Step-by-step public HTTPS deployment instructions |
-| `DEMO-SCRIPT.md` | Short recording outline for demo videos |
+| `server.mjs` | Node.js HTTP server, API routes, cloud/local LLM coaching, rate limits |
+| `job-profile.mjs` | Skill catalog (39 areas) & responsibility phrase extractor |
+| `core.mjs` | Interview plan builder, question bank, concept & filler checks |
+| `coaching-guides.mjs` | Structured checklists & illustrative example answers |
+| `voice_brain.py` | Voqalize Cortex Python brain for live spoken turns |
+| `voice-client.js` | Browser Pipecat + Voqalize WebRTC/avatar client |
+| `container-start.py` | Container entrypoint running Node API + Python brain |
+| `public/` | Director's Desk UI (`index.html`, `styles.css`, `app.js`, textures & clips) |
+| `test/` | `node:test` & Python test suites |
+| `Dockerfile`, `compose.yaml`, `Caddyfile` | Containerized deployment & HTTPS proxy |
+| `DEPLOYMENT.md` · `DEMO-SCRIPT.md` | Deployment guide & demo recording script |
+
+</details>
+
+<details>
+<summary><b>Testing &amp; rebuilding the voice bundle</b></summary>
+
+<br />
+
+```bash
+npm test              # Run all 21 automated tests
+npm run build:voice   # Rebuild public/voice-bundle.js after editing voice-client.js
+```
+
+</details>
+
+<details>
+<summary><b>Limitations &amp; privacy</b></summary>
+
+<br />
+
+- Skill extraction uses a built-in vocabulary and phrase heuristics; unusual descriptions may yield broader topics.
+- Transcript checks and filler counts cannot reliably judge technical correctness, pronunciation, or fluency.
+- Voluntary practice software only — do not use for hiring decisions.
+- Avoid entering sensitive personal or confidential information. Export your session review before leaving the tab if you want to save your attempts.
+
+</details>
 
 ---
 
-## Limitations & Privacy
+<div align="center">
 
-- Skill extraction relies on a built-in vocabulary and responsibility phrase heuristics; unusual descriptions may yield broader practice topics.
-- Transcript concept checks and filler counts cannot reliably judge technical correctness, pronunciation, or fluency.
-- This is voluntary interview practice software and must not be used to make hiring decisions.
-- Practice responses stay in your browser session (and local Node server if you submit feedback) unless you start a Voqalize voice session. Avoid entering sensitive personal or confidential information.
-- Export your session review before closing or reloading the tab if you want to keep your attempts.
+### 👨‍💻 Author
 
----
+**Shivesh Kumar**  
+📧 [kumarshivesh465@gmail.com](mailto:kumarshivesh465@gmail.com) &nbsp;•&nbsp; 🐙 [@kumarshivesh465-hue](https://github.com/kumarshivesh465-hue/InterviewLoop)
 
-## Author
+<br />
 
-**Shivesh Kumar** · [kumarshivesh465@gmail.com](mailto:kumarshivesh465@gmail.com)
+<sub>⭐ If you find InterviewLoop helpful, consider giving the repo a star!</sub>
+
+</div>
