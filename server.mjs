@@ -66,6 +66,8 @@ async function modelCoach(question,answer){
    headers:{'Content-Type':'application/json',Authorization:'Bearer '+cloudApiKey},
    signal:AbortSignal.timeout(25000),body:JSON.stringify({
     model:cloudModel,stream:false,temperature:0.2,max_tokens:450,
+    // Nemotron otherwise spends the whole token budget reasoning and returns no content.
+    ...(cloudModel.includes('nemotron')&&new URL(cloudBaseUrl).host==='integrate.api.nvidia.com'&&{chat_template_kwargs:{enable_thinking:false}}),
     messages:[{role:'system',content:coachSystemPrompt},{role:'user',content:userPayload}]
    })});
   if(!r.ok)throw Error('Cloud model unavailable');
