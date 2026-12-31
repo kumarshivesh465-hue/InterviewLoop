@@ -8,33 +8,33 @@
   <a href="https://interviewloop-production-d3c32418.up.railway.app/">
     <img src="https://img.shields.io/badge/Live_Deployment-Railway-5B1A26?style=for-the-badge&logo=railway&logoColor=F6EFE2" alt="Live Deployment" />
   </a>
-  <a href="#-quick-start-2-minutes">
+  <a href="#quick-start">
     <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 20+" />
   </a>
-  <a href="#-voice-setup-voqalize--emily">
+  <a href="#voice-setup">
     <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12+" />
   </a>
-  <a href="#-docker-deployment">
+  <a href="#docker">
     <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Ready" />
   </a>
-  <a href="#-ai-coaching-modes">
+  <a href="#ai-coaching">
     <img src="https://img.shields.io/badge/NVIDIA_NIM-Nemotron_3.5-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="NVIDIA Nemotron 3.5" />
   </a>
-  <img src="https://img.shields.io/badge/Tests-21%2F21_Passing-6BC49C?style=for-the-badge" alt="21/21 Tests Passing" />
+  <img src="https://img.shields.io/badge/Tests-24%2F24_Passing-6BC49C?style=for-the-badge" alt="24/24 Tests Passing" />
 </p>
 
 <p>
   <a href="https://interviewloop-production-d3c32418.up.railway.app/"><strong>🚀 Try Live App</strong></a>
   &nbsp;•&nbsp;
-  <a href="#-features">Features</a>
+  <a href="#features">Features</a>
   &nbsp;•&nbsp;
-  <a href="#-directors-desk-ui">Design</a>
+  <a href="#design">Design</a>
   &nbsp;•&nbsp;
-  <a href="#-architecture">Architecture</a>
+  <a href="#architecture">Architecture</a>
   &nbsp;•&nbsp;
-  <a href="#-quick-start-2-minutes">Quick Start</a>
+  <a href="#quick-start">Quick Start</a>
   &nbsp;•&nbsp;
-  <a href="#-voice-setup-voqalize--emily">Voice Setup</a>
+  <a href="#voice-setup">Voice Setup</a>
   &nbsp;•&nbsp;
   <a href="DEPLOYMENT.md">Deploy Guide</a>
 </p>
@@ -50,6 +50,8 @@
 </div>
 
 ---
+
+<a id="features"></a>
 
 ## ✨ Features
 
@@ -71,7 +73,7 @@
     </td>
     <td width="50%" valign="top">
       <h3>🤖 Dual AI Coaching Engine</h3>
-      Automatically uses <b>NVIDIA NIM (<code>nemotron-3.5-lightning-30b-a3b</code>)</b> in cloud deployments or local <b>Ollama (<code>qwen3:4b-instruct</code>)</b> for custom coaching tips, exact transcript quotes &amp; follow-ups.
+      Automatically uses <b>NVIDIA NIM (<code>nvidia/nemotron-3.5-lightning-30b-a3b</code>)</b> in cloud deployments or local <b>Ollama (<code>qwen3:4b-instruct</code>)</b> for custom coaching tips, exact transcript quotes &amp; follow-ups.
     </td>
   </tr>
   <tr>
@@ -87,6 +89,8 @@
 </table>
 
 ---
+
+<a id="design"></a>
 
 ## 🎨 Director's Desk UI
 
@@ -107,7 +111,9 @@ Crafted as a warm, tactile studio workspace rather than a generic SaaS dashboard
 
 ---
 
-## 🏗️ Architecture
+<a id="architecture"></a>
+
+## 🧱 Architecture
 
 ```mermaid
 flowchart LR
@@ -128,10 +134,12 @@ flowchart LR
 
 ---
 
+<a id="quick-start"></a>
+
 ## ⚡ Quick Start (2 minutes)
 
 > **Text practice mode needs zero API keys, zero Python, and zero `.env` setup.**  
-> Requires **Node.js 20+**. The browser voice bundle (`public/voice-bundle.js`) is already prebuilt.
+> Requires **Node.js 20+** (20.12+ recommended for built-in `.env` loading). The browser voice bundle (`public/voice-bundle.js`) is already prebuilt.
 
 ```bash
 git clone https://github.com/kumarshivesh465-hue/InterviewLoop.git
@@ -143,6 +151,8 @@ npm start
 Open **`http://127.0.0.1:8787`** — paste any job description and start practicing immediately!
 
 ---
+
+<a id="voice-setup"></a>
 
 ## 🎙️ Voice Setup (Voqalize / Emily)
 
@@ -181,26 +191,27 @@ VOQALIZE_AVATAR=emily
 VOQALIZE_VOICE=aurivox-1/emily
 ```
 
-**3. Start both processes**
+**3. Start the app**
 
-*Windows:* run `start-interviewloop.cmd` and `start-voice-brain.cmd` in separate terminals.
+- **Windows:** Run `start-interviewloop.cmd` — it automatically launches **both** `server.mjs` and (when `.venv` exists) `voice_brain.py` in the background, then opens `http://127.0.0.1:8787/`. *(Use `start-voice-brain.cmd` only if you want to run `voice_brain.py` separately in its own terminal.)*
+- **macOS / Linux:**
+  ```bash
+  # Terminal 1
+  npm start
 
-*macOS / Linux:*
-```bash
-# Terminal 1
-npm start
-
-# Terminal 2
-./.venv/bin/python -u voice_brain.py
-```
+  # Terminal 2
+  ./.venv/bin/python -u voice_brain.py
+  ```
 
 Open **`http://127.0.0.1:8787`**, click **Start voice interview**, grant mic access, and click **Finish answer** (or say *"finish answer"*) when done speaking.
 
-> ⚠️ Avoid connecting two voice brains to the same Voqalize agent at once. Voice sessions consume Voqalize credits; recording is disabled in the session request.
+> ⚠️ Do not run `voice_brain.py` twice (or connect two voice brains to the same Voqalize agent at once). Voice sessions consume Voqalize credits; recording is disabled in the session request.
 
 </details>
 
 ---
+
+<a id="ai-coaching"></a>
 
 ## 🧠 AI Coaching Modes
 
@@ -237,6 +248,8 @@ Then toggle **Local language model** inside **Practice mode** (top-right) or **L
 
 ---
 
+<a id="docker"></a>
+
 ## 🐳 Docker Deployment
 
 The included [`Dockerfile`](Dockerfile) runs **both** the Node.js server and the Python Voqalize brain in one container via `container-start.py`.
@@ -246,7 +259,9 @@ The included [`Dockerfile`](Dockerfile) runs **both** the Node.js server and the
 
 <br />
 
-**Local Docker preview (`http://127.0.0.1:8790`):**
+Make sure `.env` exists first (`Copy-Item .env.example .env` on Windows or `cp .env.example .env` on macOS/Linux) and fill in your credentials if using voice or cloud AI.
+
+**Local Docker preview — Windows (PowerShell):**
 ```powershell
 docker build -t interviewloop:local .
 docker run -d --name interviewloop-local `
@@ -259,6 +274,22 @@ docker run -d --name interviewloop-local `
   -v interviewloop-local-data:/data `
   interviewloop:local
 ```
+
+**Local Docker preview — macOS / Linux (bash):**
+```bash
+docker build -t interviewloop:local .
+docker run -d --name interviewloop-local \
+  -p 127.0.0.1:8790:8787 \
+  --env-file .env \
+  -e LOCAL_DOCKER_PREVIEW=1 \
+  -e BIND_HOST=0.0.0.0 \
+  -e PORT=8787 \
+  -e JOB_PROFILE_FILE=/data/job-profiles.json \
+  -v interviewloop-local-data:/data \
+  interviewloop:local
+```
+
+Open **`http://127.0.0.1:8790`**.
 
 **Public HTTPS hosting:**
 - **PaaS (Railway, etc.):** Deploy the repo directly with its `Dockerfile`, set `PUBLIC_ORIGIN` to the exact `https://` URL, `TRUST_PROXY=1`, plus your `VOQALIZE_*` and optional `NVIDIA_API_KEY` variables.
@@ -325,8 +356,17 @@ docker run -d --name interviewloop-local `
 <br />
 
 ```bash
-npm test              # Run all 21 automated tests
-npm run build:voice   # Rebuild public/voice-bundle.js after editing voice-client.js
+# Node.js tests (21 tests)
+npm test
+
+# Python voice brain tests (3 tests, requires .venv)
+# Windows:
+.\.venv\Scripts\python.exe -m unittest test/test_voice_brain.py
+# macOS / Linux:
+./.venv/bin/python -m unittest test/test_voice_brain.py
+
+# Rebuild public/voice-bundle.js after editing voice-client.js, voice-params.mjs, or voice-failure.mjs
+npm run build:voice
 ```
 
 </details>
