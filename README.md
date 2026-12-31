@@ -1,6 +1,6 @@
 # InterviewLoop
 
-**Live Demo:** [https://interviewloop-production-d3c32418.up.railway.app/](https://interviewloop-production-d3c32418.up.railway.app/)
+**Live Deployment:** [https://interviewloop-production-d3c32418.up.railway.app/](https://interviewloop-production-d3c32418.up.railway.app/) *(hosted on Railway)*
 
 **InterviewLoop** turns any job description into a role-specific practice interview — complete with a live **Voqalize** voice & talking-avatar interviewer (**Emily**), structured transcript coaching, checklists, example answers, and optional **NVIDIA NIM / OpenAI-compatible cloud AI** or local **Ollama** feedback.
 
