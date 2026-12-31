@@ -165,7 +165,7 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for the full Docker Compose + Caddy HTTPS dep
 | `OLLAMA_MODEL` | No | `qwen3:4b-instruct` | Local Ollama model name |
 | `NVIDIA_API_KEY` *(or `LLM_API_KEY`)* | No | *(empty)* | Optional cloud OpenAI-compatible API key (auto-enables cloud AI coaching in deployed environments) |
 | `LLM_BASE_URL` | No | `https://integrate.api.nvidia.com/v1` | OpenAI-compatible API base URL |
-| `LLM_MODEL` | No | `nvidia/nemotron-3.5-lightning` | Cloud model ID for coaching tips & follow-ups |
+| `LLM_MODEL` | No | `nvidia/nemotron-3.5-lightning-30b-a3b` | Cloud model ID for coaching tips & follow-ups |
 
 ---
 

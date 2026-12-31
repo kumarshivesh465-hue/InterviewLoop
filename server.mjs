@@ -26,7 +26,7 @@ const ollama=process.env.OLLAMA_URL||'http://127.0.0.1:11434';
 const model=process.env.OLLAMA_MODEL||'qwen3:4b-instruct';
 const cloudApiKey=(process.env.LLM_API_KEY||process.env.NVIDIA_API_KEY||'').trim();
 const cloudBaseUrl=(process.env.LLM_BASE_URL||'https://integrate.api.nvidia.com/v1').replace(/\/+$/,'');
-const cloudModel=(process.env.LLM_MODEL||'nvidia/nemotron-3.5-lightning').trim();
+const cloudModel=(process.env.LLM_MODEL||'nvidia/nemotron-3.5-lightning-30b-a3b').trim();
 const voiceReady=()=>Boolean(process.env.VOQALIZE_SECRET_KEY&&process.env.VOQALIZE_AGENT_ID&&(!publicOrigin||process.env.VOQALIZE_CORTEX_URL));
 const avatar=process.env.VOQALIZE_AVATAR||'emily';
 const voice=process.env.VOQALIZE_VOICE||'aurivox-1/emily';
@@ -66,6 +66,8 @@ async function modelCoach(question,answer){
    headers:{'Content-Type':'application/json',Authorization:'Bearer '+cloudApiKey},
    signal:AbortSignal.timeout(25000),body:JSON.stringify({
     model:cloudModel,stream:false,temperature:0.2,max_tokens:450,
+    // Nemotron otherwise spends the whole token budget reasoning and returns no content.
+    ...(cloudModel.includes('nemotron')&&new URL(cloudBaseUrl).host==='integrate.api.nvidia.com'&&{chat_template_kwargs:{enable_thinking:false}}),
     messages:[{role:'system',content:coachSystemPrompt},{role:'user',content:userPayload}]
    })});
   if(!r.ok)throw Error('Cloud model unavailable');
