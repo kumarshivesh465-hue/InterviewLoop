@@ -167,7 +167,8 @@ function presentFeedback(r,answer,questionId,question,kind){
  const previous=[...attempts].reverse().find(a=>a.questionId===questionId&&a.questionText===question);
  latest={...r,reference:plan.find(q=>q.id===questionId)?.reference,questionId,questionText:question,answer,kind,timestamp:new Date().toISOString()};
  attempts.push(latest);
- $('feedbackSource').textContent=r.ai?'Local model and transcript checks':r.modelError?'Local model unavailable · transcript checks':'Transcript-based coaching';
+ const modelKind=status.local?.provider==='cloud'?'Cloud AI':'Local model';
+ $('feedbackSource').textContent=r.ai?modelKind+' and transcript checks':r.modelError?modelKind+' unavailable · transcript checks':'Transcript-based coaching';
  $('feedbackContent').innerHTML=feedbackHTML(latest)+(previous?`<div class="feedback-block"><h3>Compare attempts</h3><p>Explicit fillers: ${previous.assessment.fillers} → ${r.assessment.fillers} · Concept terms: ${previous.assessment.coverage.filter(c=>c.mentioned).length} → ${r.assessment.coverage.filter(c=>c.mentioned).length}</p><div class="comparison"><div class="attempt"><strong>Previous · ${previous.assessment.wordCount} words</strong><p>${esc(previous.answer)}</p></div><div class="attempt"><strong>Current · ${r.assessment.wordCount} words</strong><p>${esc(answer)}</p></div></div></div>`:'')+
   (r.followup?`<div class="feedback-block"><h3>Suggested follow-up</h3><p>${esc(r.followup)}</p></div>`:'');
  $('feedbackCard').hidden=false;render();if(!voiceConnected)$('feedbackCard').scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -201,14 +202,15 @@ $('exportBtn').onclick=()=>{
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='interviewloop-review.json';a.click();URL.revokeObjectURL(url);
 };
 for(const id of ['settingsBtn','statusBtn'])$(id).onclick=()=>$('settingsDialog').showModal();
-$('modelToggle').onchange=e=>{useModel=e.target.checked&&status.local.ready;toast(useModel?'Local model coaching enabled.':'Transcript coaching enabled.')};
+$('modelToggle').onchange=e=>{useModel=e.target.checked&&status.local.ready;const kind=status.local?.provider==='cloud'?'Cloud AI':'Local model';toast(useModel?kind+' coaching enabled.':'Transcript coaching enabled.')};
 async function loadStatus(){
  try{status=await api('/api/status')}catch{}
- const ready=status.local.ready;
- $('statusText').textContent=ready?'Local model ready':'Practice mode';
+ const ready=status.local.ready,isCloud=status.local.provider==='cloud';
+ if(isCloud&&ready)useModel=true;
+ $('statusText').textContent=ready?(isCloud?'Cloud AI ready':'Local model ready'):'Practice mode';
  $('statusBtn').classList.toggle('ready',ready);
- $('sideStatus').textContent=ready?'Ollama ready':'Transcript coaching';
- $('modelStatus').textContent=ready?status.local.model+' is available.':status.local.reachable?'Model not installed. See README for setup.':'Ollama is not running. Transcript coaching is available.';
+ $('sideStatus').textContent=ready?(isCloud?'Cloud AI ready':'Ollama ready'):'Transcript coaching';
+ $('modelStatus').textContent=ready?(status.local.model+(isCloud?' is available (cloud API).':' is available.')):status.local.reachable?'Model not installed. See README for setup.':'Ollama is not running. Transcript coaching is available.';
  $('modelToggle').disabled=!ready;$('modelToggle').checked=useModel;
  $('voiceStatus').textContent=status.voiceConfigured?'Configured · connect from the practice room':'Not configured · see Voqalize setup in README';
  render();

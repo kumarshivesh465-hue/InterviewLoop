@@ -1,6 +1,8 @@
 # InterviewLoop
 
-**InterviewLoop** turns any job description into a role-specific practice interview — complete with a live **Voqalize** voice & talking-avatar interviewer (**Emily**), structured transcript coaching, checklists, example answers, and optional local **Ollama** AI feedback.
+**Live Demo:** [https://interviewloop-production-d3c32418.up.railway.app/](https://interviewloop-production-d3c32418.up.railway.app/)
+
+**InterviewLoop** turns any job description into a role-specific practice interview — complete with a live **Voqalize** voice & talking-avatar interviewer (**Emily**), structured transcript coaching, checklists, example answers, and optional **NVIDIA NIM / OpenAI-compatible cloud AI** or local **Ollama** feedback.
 
 Built with a tactile **Director's Desk** interface: deep matte crimson-burgundy and oxblood pebbled leather surfaces, an Espresso-Black Bridle Practice Room, antique-brass binder clips, embossed saddle-stitching, curled handwritten sticky notes for detected skills, and an animated brass audio waveform.
 
@@ -161,6 +163,9 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for the full Docker Compose + Caddy HTTPS dep
 | `VOICE_DAILY_LIMIT` | Public only | `20` | Global voice session starts allowed per 24 hours |
 | `OLLAMA_URL` | No | `http://127.0.0.1:11434` | Local Ollama server URL |
 | `OLLAMA_MODEL` | No | `qwen3:4b-instruct` | Local Ollama model name |
+| `NVIDIA_API_KEY` *(or `LLM_API_KEY`)* | No | *(empty)* | Optional cloud OpenAI-compatible API key (auto-enables cloud AI coaching in deployed environments) |
+| `LLM_BASE_URL` | No | `https://integrate.api.nvidia.com/v1` | OpenAI-compatible API base URL |
+| `LLM_MODEL` | No | `nvidia/nemotron-3.5-lightning` | Cloud model ID for coaching tips & follow-ups |
 
 ---
 
