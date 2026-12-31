@@ -26,7 +26,7 @@ const ollama=process.env.OLLAMA_URL||'http://127.0.0.1:11434';
 const model=process.env.OLLAMA_MODEL||'qwen3:4b-instruct';
 const cloudApiKey=(process.env.LLM_API_KEY||process.env.NVIDIA_API_KEY||'').trim();
 const cloudBaseUrl=(process.env.LLM_BASE_URL||'https://integrate.api.nvidia.com/v1').replace(/\/+$/,'');
-const cloudModel=(process.env.LLM_MODEL||'nvidia/nemotron-3.5-lightning').trim();
+const cloudModel=(process.env.LLM_MODEL||'nvidia/nemotron-3.5-lightning-30b-a3b').trim();
 const voiceReady=()=>Boolean(process.env.VOQALIZE_SECRET_KEY&&process.env.VOQALIZE_AGENT_ID&&(!publicOrigin||process.env.VOQALIZE_CORTEX_URL));
 const avatar=process.env.VOQALIZE_AVATAR||'emily';
 const voice=process.env.VOQALIZE_VOICE||'aurivox-1/emily';
