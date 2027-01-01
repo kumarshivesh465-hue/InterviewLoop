@@ -561,7 +561,7 @@ h2 { letter-spacing: -0.3px; color: var(--ivory); }
   align-items: center;
 }
 
-/* Framed live video slot for Emily (and Maya preview) */
+/* Framed live video slot for Emily */
 .portrait-wrap {
   height: 100%;
   min-height: 228px;

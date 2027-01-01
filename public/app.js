@@ -222,7 +222,7 @@ async function disconnectVoice(){
 }
 function resetVoicePresentation(){
  voiceConnected=false;$('voiceBtn').innerHTML=icon('mic')+'Voice session';
- $('avatarName').textContent='Maya';$('avatarCaption').textContent=' / Interviewer preview';
+ $('avatarName').textContent='Emily';$('avatarCaption').textContent=' / Interviewer preview';
  $('startBtn').hidden=false;$('readBtn').hidden=status.voiceConfigured;$('soundBtn').hidden=true;
  $('finishAnswerBtn').hidden=true;$('finishAnswerBtn').disabled=true;$('finishAnswerBtn').textContent='Finish answer';
  $('answer').readOnly=false;$('submitBtn').hidden=false;$('voiceNotice').hidden=true;
